@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>古代丝绸之路贸易模拟</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="game-container">
+    <header class="top-bar">
+      <h1>🏜️ 古代丝绸之路贸易模拟</h1>
+      <div class="stats">
+        <div class="stat-item"><span class="stat-label">朝代</span><span class="stat-value" id="currentDynasty">未选择</span></div>
+        <div class="stat-item"><span class="stat-label">金币</span><span class="stat-value gold" id="gold">1000</span></div>
+        <div class="stat-item"><span class="stat-label">声望</span><span class="stat-value rep" id="reputation">50</span></div>
+        <div class="stat-item"><span class="stat-label">回合</span><span class="stat-value" id="turn">1</span></div>
+        <div class="stat-item"><span id="warInfo"></span></div>
+      </div>
+    </header>
+    <div class="main-content">
+      <aside class="sidebar left-sidebar">
+        <div class="panel">
+          <h3>📜 选择朝代</h3>
+          <div class="form-group">
+            <select id="dynastySelect"><option value="">-- 请选择朝代 --</option></select>
+          </div>
+          <div id="dynastyPanel" class="dynasty-panel">
+            <p class="hint">选择一个朝代开始贸易之旅</p>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>🎒 交易货物</h3>
+          <div class="goods-grid" id="goodsGrid"></div>
+        </div>
+        <div class="panel">
+          <h3>🌡️ 视图控制</h3>
+          <div class="view-controls">
+            <label class="toggle-switch">
+              <input type="checkbox" id="heatmapToggle" checked>
+              <span class="toggle-slider"></span>
+              <span>繁荣度热力图</span>
+            </label>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>🏙️ 城市详情</h3>
+          <div id="cityInfo" class="city-info"><p class="hint">点击地图上的城市查看详情</p></div>
+        </div>
+      </aside>
+      <main class="map-area">
+        <canvas id="gameCanvas"></canvas>
+        <div class="map-legend">
+          <span><span class="legend-dot origin"></span>起点</span>
+          <span><span class="legend-dot dest"></span>终点</span>
+          <span><span class="legend-dot city"></span>城市</span>
+          <span><span class="legend-dot caravan"></span>商队</span>
+        </div>
+      </main>
+      <aside class="sidebar right-sidebar">
+        <div class="panel">
+          <h3>📊 交易信息</h3>
+          <div class="trade-form">
+            <div class="form-group"><label>起点城市</label><select id="originCity"></select></div>
+            <div class="form-group"><label>终点城市</label><select id="destCity"></select></div>
+            <div class="form-group"><label>货物</label><select id="tradeGoods"></select></div>
+            <div class="form-group"><label>数量: <span id="quantityDisplay">10</span></label><input type="range" id="quantity" min="1" max="100" value="10"></div>
+            <div class="trade-preview" id="tradePreview">
+              <p>买入价: <span id="buyPrice">--</span></p>
+              <p>卖出价: <span id="sellPrice">--</span></p>
+              <p>水消耗: <span id="waterCost">--</span></p>
+              <p>预计利润: <span id="estProfit">--</span></p>
+              <p>风险等级: <span id="riskLevel">--</span></p>
+            </div>
+            <button id="sendCaravanBtn" class="btn primary" disabled>🚀 派出商队</button>
+            <button id="nextTurnBtn" class="btn secondary">⏭️ 下一回合</button>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>📝 交易日志</h3>
+          <div class="trade-log" id="tradeLog"></div>
+        </div>
+        <div class="panel">
+          <h3>📈 历史统计</h3>
+          <div style="display:flex;gap:4px;margin-bottom:6px">
+            <button id="loadStatsBtn" class="btn small" style="flex:1">加载</button>
+            <button id="showFlowBtn" class="btn small" style="flex:1">流向</button>
+            <button id="showRiskBtn" class="btn small" style="flex:1">风险</button>
+          </div>
+          <div id="statsPanel" class="stats-panel"></div>
+          <button id="newGameBtn" class="btn danger small">🔄 新游戏</button>
+        </div>
+      </aside>
+    </div>
+  </div>
+  <div id="eventModal" class="modal hidden">
+    <div class="modal-content">
+      <h2 id="eventTitle">随机事件</h2>
+      <p id="eventDesc"></p>
+      <button id="eventCloseBtn" class="btn primary">确定</button>
+    </div>
+  </div>
+  <script src="framework/core.js"></script>
+  <script src="framework/data.js"></script>
+  <script src="framework/systems/trade.js"></script>
+  <script src="framework/systems/political.js"></script>
+  <script src="framework/systems/terrain.js"></script>
+  <script src="framework/systems/events.js"></script>
+  <script src="framework/systems/persistence.js"></script>
+  <script src="framework/index.js"></script>
+  <script>
+    window.SilkRoadData = {
+      DYNASTIES: window.DYNASTIES,
+      GOODS: window.GOODS,
+      CITIES: window.CITIES,
+      TERRAIN_ZONES: window.TERRAIN_ZONES,
+      HISTORICAL_EVENTS: window.HISTORICAL_EVENTS,
+      TRADE_ROUTES: window.TRADE_ROUTES
+    };
+  </script>
+  <script src="game.js"></script>
+</body>
+</html>
